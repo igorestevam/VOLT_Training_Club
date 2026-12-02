@@ -20,6 +20,9 @@
   <link href="assets/tailwind.css" rel="stylesheet">
   <link href="assets/site.css" rel="stylesheet">
   <link href="assets/site123-fidelity.css" rel="stylesheet">
+  <!-- CORES e ANIMAÇÕES: troque as cores no topo de assets/volt-energia.css.
+       Ligue/desligue efeitos no topo de assets/volt-energia.js. Guia: COMO-EDITAR.md -->
+  <link href="assets/volt-energia.css" rel="stylesheet">
   <link rel="preload" as="image" href="https://files.cdn-files-a.com/admin/system_photos_stock/1600_69630ddcb8047.jpg?ratio=16:9&amp;format=avif">
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -99,7 +102,7 @@
 <div class="scrim-hero absolute inset-0"></div>
 <div class="shell relative pb-12 pt-32 sm:pb-14 lg:pb-16">
 <p class="eyebrow reveal text-white/70">Força · Condicionamento · Comunidade</p>
-<h1 class="display t-hero reveal mt-5 text-white">
+<h1 class="display t-hero reveal mt-5 text-white" data-efeito="texto">
             Supere<br/>
             seus <span class="text-[var(--primary-color)]">limites.</span>
 </h1>
@@ -171,7 +174,7 @@
 <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
 <div class="lg:col-span-4">
 <p class="eyebrow">Modalidades</p>
-<h2 class="display t-xxl mt-4 text-white">
+<h2 data-efeito="texto" class="display t-xxl mt-4 text-white">
                 Treine<br/>
                 do seu<br/>
 <span class="text-[var(--primary-color)]">jeito.</span>
@@ -186,8 +189,8 @@
             </a>
 </div>
 <div class="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-<article class="mod-card flex h-full flex-col">
-<div class="relative aspect-[4/3] overflow-hidden">
+<article data-efeito="tilt" class="mod-card flex h-full flex-col">
+<div class="relative aspect-[4/3] overflow-hidden" data-efeito="revelar-imagem">
 <img alt="Anilhas e barra de musculação organizadas em prateleira de academia" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" src="https://files.cdn-files-a.com/uploads/12685189/800_un-6b01a8098548a.jpg?ratio=3:2&amp;format=avif" srcset="https://files.cdn-files-a.com/uploads/12685189/100_un-6b01a8098548a.jpg?ratio=3:2&amp;format=avif 100w, https://files.cdn-files-a.com/uploads/12685189/400_un-6b01a8098548a.jpg?ratio=3:2&amp;format=avif 400w, https://files.cdn-files-a.com/uploads/12685189/800_un-6b01a8098548a.jpg?ratio=3:2&amp;format=avif 800w, https://files.cdn-files-a.com/uploads/12685189/1200_un-6b01a8098548a.jpg?ratio=3:2&amp;format=avif 1200w, https://files.cdn-files-a.com/uploads/12685189/1600_un-6b01a8098548a.jpg?ratio=3:2&amp;format=avif 1600w, https://files.cdn-files-a.com/uploads/12685189/2000_un-6b01a8098548a.jpg?ratio=3:2&amp;format=avif 2000w"/>
 <div class="scrim-caption absolute inset-0"></div>
 <span class="mod-index absolute bottom-3 left-4">01</span>
@@ -197,8 +200,8 @@
 <p class="text-sm leading-relaxed text-[var(--text-muted)]">Treino de força com progressão planejada, séries organizadas e foco em consistência para ganhar massa e potência.</p>
 </div>
 </article>
-<article class="mod-card flex h-full flex-col sm:mt-10">
-<div class="relative aspect-[4/3] overflow-hidden">
+<article data-efeito="tilt" class="mod-card flex h-full flex-col sm:mt-10">
+<div class="relative aspect-[4/3] overflow-hidden" data-efeito="revelar-imagem">
 <img alt="Atleta em treinamento funcional com kettlebell em área aberta da academia" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_695b1d7d47c4d.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_695b1d7d47c4d.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_695b1d7d47c4d.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_695b1d7d47c4d.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_695b1d7d47c4d.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_695b1d7d47c4d.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_695b1d7d47c4d.jpg?ratio=16:9&amp;format=avif 2000w"/>
 <div class="scrim-caption absolute inset-0"></div>
 <span class="mod-index absolute bottom-3 left-4">02</span>
@@ -208,8 +211,8 @@
 <p class="text-sm leading-relaxed text-[var(--text-muted)]">Movimentos multiarticulares que transferem força e estabilidade para o seu dia, dentro e fora da academia.</p>
 </div>
 </article>
-<article class="mod-card flex h-full flex-col">
-<div class="relative aspect-[4/3] overflow-hidden">
+<article data-efeito="tilt" class="mod-card flex h-full flex-col">
+<div class="relative aspect-[4/3] overflow-hidden" data-efeito="revelar-imagem">
 <img alt="Atleta em treino intervalado de alta intensidade no remo ergômetro" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af759e973159.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af759e973159.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af759e973159.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af759e973159.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af759e973159.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af759e973159.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af759e973159.jpg?ratio=16:9&amp;format=avif 2000w"/>
 <div class="scrim-caption absolute inset-0"></div>
 <span class="mod-index absolute bottom-3 left-4">03</span>
@@ -219,8 +222,8 @@
 <p class="text-sm leading-relaxed text-[var(--text-muted)]">Sessões curtas de alta intensidade para condicionamento, explosão e capacidade cardiorrespiratória.</p>
 </div>
 </article>
-<article class="mod-card flex h-full flex-col sm:mt-10">
-<div class="relative aspect-[4/3] overflow-hidden">
+<article data-efeito="tilt" class="mod-card flex h-full flex-col sm:mt-10">
+<div class="relative aspect-[4/3] overflow-hidden" data-efeito="revelar-imagem">
 <img alt="Personal trainer orientando aluna durante execução de exercício" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_695fbab1a46b5.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_695fbab1a46b5.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_695fbab1a46b5.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_695fbab1a46b5.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_695fbab1a46b5.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_695fbab1a46b5.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_695fbab1a46b5.jpg?ratio=16:9&amp;format=avif 2000w"/>
 <div class="scrim-caption absolute inset-0"></div>
 <span class="mod-index absolute bottom-3 left-4">04</span>
@@ -238,7 +241,7 @@
 <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
 <div class="lg:col-span-5">
 <p class="eyebrow">A experiência VOLT</p>
-<h2 class="display t-xxl mt-4 text-white">
+<h2 data-efeito="texto" class="display t-xxl mt-4 text-white">
                 Mais que<br/>
                 uma<br/>
 <span class="text-[var(--primary-color)]">academia.</span>
@@ -247,12 +250,12 @@
                 Tudo o que envolve o seu treino importa: o espaço, os equipamentos, quem orienta e
                 quem treina ao seu lado. É isso que sustenta a rotina.
             </p>
-<div class="mt-8 aspect-[4/5] w-full overflow-hidden border border-white/10">
+<div class="mt-8 aspect-[4/5] w-full overflow-hidden border border-white/10" data-efeito="revelar-imagem">
 <img alt="Vista ampla do salão de treino da academia com equipamentos modernos" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af68525f2eba.jpg?ratio=2:3&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 2000w"/>
 </div>
 </div>
 <div class="lg:col-span-7">
-<div class="grid border-t border-white/10">
+<div class="grid border-t border-white/10" data-efeito="lista">
 <div class="flex gap-5 border-b border-white/10 py-6">
 <span class="display shrink-0 text-[2rem] leading-none text-white/15">01</span>
 <div>
@@ -294,7 +297,7 @@
 </div>
 </div>
 </div>
-<p class="display t-xl mt-10 text-white/90">
+<p class="display t-xl mt-10 text-white/90" data-efeito="deslizar">
                 Disciplina não é tendência.<br/>
 <span class="text-[var(--primary-color)]">É rotina.</span>
 </p>
@@ -307,7 +310,7 @@
 <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
 <div>
 <p class="eyebrow on-light">Estrutura</p>
-<h2 class="display t-xxl mt-4">
+<h2 data-efeito="texto" class="display t-xxl mt-4">
                     Espaço<br/>
                     para treinar<br/>
 <span class="text-[var(--primary-color)]">de verdade.</span>
@@ -319,28 +322,28 @@
             </p>
 </div>
 <div class="masonry mt-12">
-<figure class="aspect-[3/4]">
+<figure data-efeito="revelar-imagem" class="aspect-[3/4]">
 <img alt="Rack de anilhas e discos de peso na área de musculação" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af2763482a23.jpg?ratio=2:3&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af2763482a23.jpg?ratio=2:3&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af2763482a23.jpg?ratio=2:3&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af2763482a23.jpg?ratio=2:3&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af2763482a23.jpg?ratio=2:3&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af2763482a23.jpg?ratio=2:3&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af2763482a23.jpg?ratio=2:3&amp;format=avif 2000w"/>
 <figcaption class="scrim-caption absolute inset-x-0 bottom-0 p-3 text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-white sm:p-4">Sala de força</figcaption>
 </figure>
-<figure class="aspect-[4/3]">
+<figure data-efeito="revelar-imagem" class="aspect-[4/3]">
 <img alt="Estação de cabos e polias para treino de força" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af55f13ecf80.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af55f13ecf80.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af55f13ecf80.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af55f13ecf80.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af55f13ecf80.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af55f13ecf80.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af55f13ecf80.jpg?ratio=16:9&amp;format=avif 2000w"/>
 </figure>
-<figure class="aspect-[4/5]">
+<figure data-efeito="revelar-imagem" class="aspect-[4/5]">
 <img alt="Área de treino ampla com pé-direito alto e iluminação industrial" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af68525f2eba.jpg?ratio=2:3&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af68525f2eba.jpg?ratio=2:3&amp;format=avif 2000w"/>
 <figcaption class="scrim-caption absolute inset-x-0 bottom-0 p-3 text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-white sm:p-4">Área de treino</figcaption>
 </figure>
-<figure class="aspect-[3/2]">
+<figure data-efeito="revelar-imagem" class="aspect-[3/2]">
 <img alt="Kettlebells organizados no piso da área de treinamento funcional" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af22fc303f63.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af22fc303f63.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af22fc303f63.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af22fc303f63.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af22fc303f63.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af22fc303f63.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af22fc303f63.jpg?ratio=16:9&amp;format=avif 2000w"/>
 </figure>
-<figure class="aspect-[3/4]">
+<figure data-efeito="revelar-imagem" class="aspect-[3/4]">
 <img alt="Fileira de halteres em frente ao espelho da academia" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af97cf3db778.jpg?ratio=2:3&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af97cf3db778.jpg?ratio=2:3&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af97cf3db778.jpg?ratio=2:3&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af97cf3db778.jpg?ratio=2:3&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af97cf3db778.jpg?ratio=2:3&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af97cf3db778.jpg?ratio=2:3&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af97cf3db778.jpg?ratio=2:3&amp;format=avif 2000w"/>
 <figcaption class="scrim-caption absolute inset-x-0 bottom-0 p-3 text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-white sm:p-4">Pesos livres</figcaption>
 </figure>
-<figure class="aspect-[4/3]">
+<figure data-efeito="revelar-imagem" class="aspect-[4/3]">
 <img alt="Esteiras alinhadas na área de condicionamento cardiovascular" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af759e973159.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af759e973159.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af759e973159.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af759e973159.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af759e973159.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af759e973159.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af759e973159.jpg?ratio=16:9&amp;format=avif 2000w"/>
 </figure>
-<figure class="aspect-[4/5]">
+<figure data-efeito="revelar-imagem" class="aspect-[4/5]">
 <img alt="Cordas de batalha no espaço de treino funcional" class="h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_6af6dde5ea1e0.jpg?ratio=2:3&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_6af6dde5ea1e0.jpg?ratio=2:3&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_6af6dde5ea1e0.jpg?ratio=2:3&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_6af6dde5ea1e0.jpg?ratio=2:3&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_6af6dde5ea1e0.jpg?ratio=2:3&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_6af6dde5ea1e0.jpg?ratio=2:3&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_6af6dde5ea1e0.jpg?ratio=2:3&amp;format=avif 2000w"/>
 <figcaption class="scrim-caption absolute inset-x-0 bottom-0 p-3 text-[0.56rem] font-semibold uppercase tracking-[0.28em] text-white sm:p-4">Funcional</figcaption>
 </figure>
@@ -353,7 +356,7 @@
 <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
 <div>
 <p class="eyebrow">Planos</p>
-<h2 class="display t-xxl mt-4 text-white">
+<h2 data-efeito="texto" class="display t-xxl mt-4 text-white">
                     Escolha<br/>
                     o seu <span class="text-[var(--primary-color)]">ritmo.</span>
 </h2>
@@ -398,7 +401,7 @@
                     </a>
 </div>
 </article>
-<article class="flex h-full flex-col border p-7 sm:p-8 border-[var(--primary-color)] bg-[var(--graphite)]">
+<article data-efeito="borda-animada" class="flex h-full flex-col border p-7 sm:p-8 border-[var(--primary-color)] bg-[var(--graphite)]">
 <div class="flex items-start justify-between gap-3">
 <h3 class="display text-[2rem] leading-none text-white">Trimestral</h3>
 <span class="shrink-0 border border-[var(--primary-color)] px-2.5 py-1 text-[0.52rem] font-bold uppercase tracking-[0.22em] text-[var(--primary-color)]">Melhor valor por mês</span>
@@ -441,12 +444,12 @@
 </section><!-- /twig-include:sections/index.planos.html -->
 <!-- twig-include:sections/index.experimental.html --><!-- Explain: Section for booking trial classes. -->
 <section class="sec relative scroll-mt-20 overflow-hidden bg-[var(--ink)]" id="experimental">
-<img alt="Profissional orientando aluna durante treino de força na academia" class="absolute inset-0 h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_695cce012f3e2.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 2000w"/>
+<img data-efeito="parallax" alt="Profissional orientando aluna durante treino de força na academia" class="absolute inset-0 h-full w-full object-cover" decoding="async" loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" src="https://files.cdn-files-a.com/admin/system_photos_stock/800_695cce012f3e2.jpg?ratio=16:9&amp;format=avif" srcset="https://files.cdn-files-a.com/admin/system_photos_stock/100_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 100w, https://files.cdn-files-a.com/admin/system_photos_stock/400_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 400w, https://files.cdn-files-a.com/admin/system_photos_stock/800_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 800w, https://files.cdn-files-a.com/admin/system_photos_stock/1200_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 1200w, https://files.cdn-files-a.com/admin/system_photos_stock/1600_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 1600w, https://files.cdn-files-a.com/admin/system_photos_stock/2000_695cce012f3e2.jpg?ratio=16:9&amp;format=avif 2000w"/>
 <div class="scrim-band absolute inset-0"></div>
 <div class="shell relative grid gap-12 lg:grid-cols-2 lg:items-center">
 <div>
 <p class="eyebrow text-white/70">Aula experimental</p>
-<h2 class="display t-xxl mt-4 text-white">
+<h2 data-efeito="texto" class="display t-xxl mt-4 text-white">
                 Venha sentir<br/>
                 o peso.<br/>
 <span class="text-[var(--primary-color)]">Depois decida.</span>
@@ -523,7 +526,7 @@
 <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
 <div class="lg:col-span-4">
 <p class="eyebrow">Perguntas frequentes</p>
-<h2 class="display t-xxl mt-4 text-white">
+<h2 data-efeito="texto" class="display t-xxl mt-4 text-white">
                 Antes de<br/>
 <span class="text-[var(--primary-color)]">começar.</span>
 </h2>
@@ -652,5 +655,6 @@
 </div>
 </footer>
 <script src="assets/app.js" defer></script>
+<script src="assets/volt-energia.js" defer></script>
 </body>
 </html>

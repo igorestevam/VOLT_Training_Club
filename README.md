@@ -2,6 +2,10 @@
 
 Landing page estática e responsiva para a academia conceitual **VOLT Training Club**, reconstruída a partir do **HTML exportado pelo SITE123** e enviado pelo proprietário do projeto. O resultado preserva o conteúdo e a composição estrutural e recria os estilos e as interações em arquivos independentes.
 
+## Edição rápida
+
+Veja **[COMO-EDITAR.md](COMO-EDITAR.md)**: textos no `index.html`, cores no topo de `assets/volt-energia.css` e efeitos no topo de `assets/volt-energia.js`.
+
 ## Conteúdo reconstruído
 
 - Hero cinematográfico com título, fotografia e chamadas para ação.
@@ -69,6 +73,9 @@ index.html          Página única
 assets/site.css     Identidade visual e estilos dos componentes
 assets/tailwind.css Utilitários CSS compilados para as classes usadas
 assets/app.js       Menu mobile, animações, WhatsApp e formulário
+assets/volt-energia.css  PAINEL DE CORES + animações e transições
+assets/volt-energia.js   Liga/desliga dos efeitos (VOLT_EFEITOS) e motor das animações
+COMO-EDITAR.md      Guia simples para trocar textos, cores e efeitos
 assets/favicon.svg  Ícone VOLT
 vercel.json         Configuração da Vercel
 REFERENCIAS.md      Relação com o HTML do SITE123 e observações técnicas

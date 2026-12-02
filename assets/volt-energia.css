@@ -1,0 +1,164 @@
+/* =====================================================================
+   VOLT — PAINEL DE CORES E ENERGIA
+   ---------------------------------------------------------------------
+   Este é o ÚNICO lugar para trocar as cores do site.
+   Troque o código da cor (ex.: #e10600) e salve. Para escolher cores,
+   pesquise "seletor de cores" no Google e copie o código que começa com #.
+   ===================================================================== */
+:root {
+  /* ---- Cores da marca ---- */
+  --primary-color: #e10600;     /* Vermelho principal: botões, destaques, raios, faixa */
+  --primary-hover: #ff2318;     /* Vermelho do botão quando o mouse passa por cima */
+  --accent-color: #ff3b30;      /* Vermelho de apoio (avisos) */
+
+  /* ---- Fundos ---- */
+  --ink: #0b0b0c;               /* Preto principal do site */
+  --background-color: #0b0b0c;  /* Fundo geral (igual ao preto principal) */
+  --graphite: #1b1d20;          /* Cinza escuro das seções alternadas */
+  --surface-color: #151517;     /* Fundo dos cartões e do formulário */
+  --white: #ffffff;             /* Fundo da seção clara (Estrutura) */
+
+  /* ---- Textos ---- */
+  --text-color: #f5f5f6;        /* Texto principal */
+  --text-muted: #9b9ea3;        /* Texto de apoio (parágrafos menores) */
+
+  /* ---- Ajustes dos efeitos ---- */
+  --vz-faixa-inclinacao: -1.6deg; /* Inclinação da faixa vermelha. Use 0deg para deixá-la reta */
+  --vz-brilho: color-mix(in srgb, var(--primary-color) 55%, transparent); /* brilho automático */
+}
+
+/* =====================================================================
+   Daqui para baixo são as animações. Não é preciso editar.
+   Tudo só funciona quando o assets/volt-energia.js está ativo (classe .vz-on)
+   e é desligado para quem pede "menos movimento" no sistema.
+   ===================================================================== */
+:root {
+  --vz-vel: 1;
+  --vz-curva: cubic-bezier(.22, 1, .36, 1);
+  --vz-curva-forte: cubic-bezier(.77, 0, .18, 1);
+}
+
+/* ---------- Tela de abertura ---------- */
+.vz-intro {position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--ink);cursor:pointer;overflow:hidden;transition:clip-path calc(.8s / var(--vz-vel)) var(--vz-curva-forte);clip-path:inset(0 0 0 0)}
+.vz-intro.is-saindo {clip-path:inset(0 0 100% 0)}
+.vz-intro__marca {position:relative;z-index:2;display:flex;align-items:center;gap:.9rem}
+.vz-intro__icone {display:grid;place-items:center;width:clamp(56px,9vw,84px);aspect-ratio:1;background:var(--primary-color);color:#fff;font-size:clamp(1.4rem,3vw,2.1rem);animation:vz-icone-entra calc(.7s / var(--vz-vel)) var(--vz-curva) both, vz-choque calc(1.1s / var(--vz-vel)) calc(.45s / var(--vz-vel)) steps(1) both}
+.vz-intro__nome {font-family:'Anton',Impact,sans-serif;font-size:clamp(3.4rem,11vw,7.5rem);line-height:.9;text-transform:uppercase;color:#fff;clip-path:inset(0 100% 0 0);animation:vz-nome-entra calc(.65s / var(--vz-vel)) calc(.25s / var(--vz-vel)) var(--vz-curva-forte) forwards}
+.vz-intro__cortina {position:absolute;inset:auto 0 0 0;height:100%;background:var(--primary-color);transform:scaleY(0);transform-origin:bottom;animation:vz-cortina calc(1.5s / var(--vz-vel)) var(--vz-curva-forte) forwards}
+@keyframes vz-icone-entra {from {transform:scale(.2) rotate(-35deg);opacity:0} to {transform:none;opacity:1}}
+@keyframes vz-nome-entra {to {clip-path:inset(0 0 0 0)}}
+@keyframes vz-cortina {0%,55% {transform:scaleY(0)} 85% {transform:scaleY(1);transform-origin:bottom} 86% {transform-origin:top} 100% {transform:scaleY(1);transform-origin:top}}
+/* Enquanto a abertura roda, o conteúdo do topo espera para entrar depois. */
+.vz-intro-ativa #top .reveal {opacity:0!important;transform:translate3d(0,32px,0)!important}
+
+/* ---------- Títulos palavra por palavra ---------- */
+.vz-on .vz-palavra {display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .04em .1em;margin:-.2em -.04em -.1em}
+.vz-on .vz-palavra__in {display:inline-block;transform:translate3d(0,112%,0) rotate(7deg);transform-origin:left bottom;transition:transform calc(.95s / var(--vz-vel)) var(--vz-curva);transition-delay:calc(var(--i, 0) * 65ms / var(--vz-vel))}
+.vz-on [data-efeito~="texto"].vz-visivel .vz-palavra__in {transform:none}
+/* Palavras em vermelho dão um "choque" elétrico ao aparecer. */
+.vz-on [data-efeito~="texto"].vz-visivel .vz-destaque {animation:vz-choque calc(1.2s / var(--vz-vel)) calc(.55s / var(--vz-vel)) steps(1) both}
+.vz-on h1.vz-visivel .vz-destaque {animation:vz-choque calc(1.2s / var(--vz-vel)) calc(.7s / var(--vz-vel)) steps(1) both, vz-neon 5.5s 2.5s infinite}
+@keyframes vz-choque {
+  0% {opacity:1;text-shadow:none} 10% {opacity:.25} 18% {opacity:1;text-shadow:0 0 28px var(--vz-brilho)} 26% {opacity:.45}
+  34% {opacity:1} 46% {opacity:.7} 54% {opacity:1;text-shadow:0 0 42px var(--vz-brilho)} 100% {opacity:1;text-shadow:0 0 0 transparent}
+}
+@keyframes vz-neon {0%,90%,100% {opacity:1;text-shadow:0 0 0 transparent} 92% {opacity:.35} 94% {opacity:1;text-shadow:0 0 34px var(--vz-brilho)} 96% {opacity:.6}}
+
+/* ---------- Linha vermelha dos "sobretítulos" ---------- */
+.vz-on .eyebrow::before {transform:scaleX(0);transform-origin:left;transition:transform calc(.8s / var(--vz-vel)) .1s var(--vz-curva)}
+.vz-on .eyebrow.vz-visivel::before {transform:scaleX(1)}
+
+/* ---------- Faísca no topo de cada seção ---------- */
+.vz-on .vz-secao {position:relative}
+.vz-on .vz-secao::after {content:'';position:absolute;z-index:3;top:-1px;left:0;width:34%;height:2px;background:linear-gradient(90deg,transparent,var(--primary-color) 60%,#fff);box-shadow:0 0 14px var(--vz-brilho);transform:translateX(-110%);opacity:0;pointer-events:none}
+.vz-on .vz-secao.vz-visivel::after {animation:vz-faisca calc(1.4s / var(--vz-vel)) var(--vz-curva-forte) forwards}
+@keyframes vz-faisca {0% {transform:translateX(-110%);opacity:1} 85% {opacity:1} 100% {transform:translateX(310%);opacity:0}}
+
+/* ---------- Raio de luz cortando a foto do topo ---------- */
+.vz-raio {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vz-raio::before {content:'';position:absolute;top:-30%;left:-40%;width:22%;height:160%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--primary-color) 28%,transparent) 45%,rgba(255,255,255,.12) 50%,transparent);transform:skewX(-24deg);mix-blend-mode:screen;animation:vz-raio 7s calc(1.8s / var(--vz-vel)) var(--vz-curva-forte) infinite}
+@keyframes vz-raio {0% {left:-40%} 22%,100% {left:130%}}
+
+/* ---------- Barra de progresso ---------- */
+.vz-progresso {position:fixed;z-index:200;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary-color),#ff5a4f);box-shadow:0 0 12px var(--vz-brilho);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+/* ---------- Menu que some ao descer ---------- */
+.vz-on .site-header {transition:translate calc(.5s / var(--vz-vel)) var(--vz-curva),background-color .25s ease,box-shadow .25s ease}
+.vz-on .site-header.vz-menu-oculto {translate:0 -100%}
+
+/* ---------- Faixa vermelha inclinada e reativa ---------- */
+.vz-on #top {overflow-x:clip} /* evita rolagem lateral causada pela faixa inclinada */
+.vz-on .marquee {position:relative;z-index:4;transform:rotate(var(--vz-faixa-inclinacao)) scale(1.04);box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.vz-on .marquee-group span {display:inline-block;transform:skewX(var(--vz-inclinar,0deg));transition:transform .2s linear}
+.vz-on .marquee-group i {animation:vz-pisca 1.6s steps(1) infinite}
+.vz-on .marquee-group i:nth-of-type(2n) {animation-delay:.8s}
+@keyframes vz-pisca {0%,100% {opacity:1} 50% {opacity:.35}}
+
+/* ---------- Botões: brilho passando, pulso e ímã ---------- */
+.vz-on .btn-volt,.vz-on .btn-line {position:relative;overflow:hidden;isolation:isolate;transition:translate .4s var(--vz-curva),transform .46s var(--vz-curva),background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .46s var(--vz-curva)}
+.vz-on .btn-volt::after {content:'';position:absolute;z-index:-1;top:0;bottom:0;left:-75%;width:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-22deg);transition:left .7s var(--vz-curva)}
+.vz-on .btn-volt:hover::after {left:130%}
+.vz-on .btn-volt:hover {box-shadow:0 0 0 4px color-mix(in srgb,var(--primary-color) 22%,transparent),0 18px 40px -14px var(--vz-brilho)}
+.vz-on .btn-volt i {transition:transform .45s var(--vz-curva)}
+.vz-on .btn-volt:hover i {transform:scale(1.2) rotate(-10deg)}
+/* Botão principal do topo pulsa como energia. */
+.vz-on #top > section:first-child .btn-volt {animation:vz-pulso 2.6s 2.4s infinite}
+@keyframes vz-pulso {0% {box-shadow:0 0 0 0 var(--vz-brilho)} 70% {box-shadow:0 0 0 16px transparent} 100% {box-shadow:0 0 0 0 transparent}}
+
+/* ---------- Imagens que abrem como cortina ---------- */
+.vz-on [data-efeito~="revelar-imagem"] img {clip-path:inset(100% 0 0 0);scale:1.28;transition:clip-path calc(1.15s / var(--vz-vel)) var(--vz-curva-forte),scale calc(1.5s / var(--vz-vel)) var(--vz-curva),transform .85s var(--vz-curva);transition-delay:var(--vz-atraso,0ms)}
+.vz-on [data-efeito~="revelar-imagem"]:nth-child(even) img {clip-path:inset(0 0 0 100%)}
+.vz-on [data-efeito~="revelar-imagem"].vz-visivel img {clip-path:inset(0 0 0 0);scale:1}
+
+/* ---------- Cartões 3D com reflexo ---------- */
+.vz-on [data-efeito~="tilt"] {transform-style:preserve-3d;will-change:transform}
+.vz-on [data-efeito~="tilt"].vz-tilt-ativo {transition:transform .14s linear,border-color .45s ease,box-shadow .6s ease}
+.vz-on [data-efeito~="tilt"]::after {content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--vz-gx,50%) var(--vz-gy,50%),rgba(255,255,255,.16),transparent 45%);opacity:0;transition:opacity .4s ease}
+.vz-on [data-efeito~="tilt"]:hover::after {opacity:1}
+.vz-on .mod-index {transition:transform .6s var(--vz-curva),color .4s ease,-webkit-text-stroke-color .4s ease}
+.vz-on .mod-card:hover .mod-index {transform:translate3d(6px,-4px,0);color:var(--primary-color);-webkit-text-stroke-color:var(--primary-color)}
+
+/* ---------- Borda girando no plano destaque ---------- */
+@property --vz-angulo {syntax:'<angle>';inherits:false;initial-value:0deg}
+.vz-on [data-efeito~="borda-animada"] {position:relative}
+.vz-on [data-efeito~="borda-animada"]::before {content:'';position:absolute;inset:-1px;padding:2px;pointer-events:none;background:conic-gradient(from var(--vz-angulo),transparent 0 62%,var(--primary-color) 80%,#fff 86%,var(--primary-color) 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:vz-gira calc(4s / var(--vz-vel)) linear infinite}
+@keyframes vz-gira {to {--vz-angulo:360deg}}
+
+/* ---------- Lista em sequência ---------- */
+.vz-on [data-efeito~="lista"] > * {opacity:0;translate:48px 0;transition:opacity calc(.7s / var(--vz-vel)) ease,translate calc(.9s / var(--vz-vel)) var(--vz-curva),padding-left .4s var(--vz-curva),border-color .4s ease;transition-delay:var(--vz-atraso,0ms)}
+.vz-on [data-efeito~="lista"].vz-visivel > * {opacity:1;translate:0 0}
+.vz-on [data-efeito~="lista"].vz-visivel > * > span.display {animation:vz-numero calc(1.3s / var(--vz-vel)) both;animation-delay:calc(var(--vz-atraso,0ms) + .3s)}
+.vz-on [data-efeito~="lista"] > *:hover > span.display {color:var(--primary-color)}
+@keyframes vz-numero {0% {color:rgba(255,255,255,.15)} 25% {color:var(--primary-color);text-shadow:0 0 24px var(--vz-brilho)} 100% {color:rgba(255,255,255,.15)}}
+
+/* ---------- Texto que desliza / imagem com profundidade ---------- */
+.vz-on [data-efeito~="deslizar"] {will-change:translate}
+.vz-on [data-efeito~="parallax"] {scale:1.18;will-change:translate}
+
+/* ---------- Galeria: legenda sobe no hover ---------- */
+.vz-on .masonry figcaption {transition:letter-spacing .5s var(--vz-curva),padding-bottom .5s var(--vz-curva)}
+.vz-on .masonry figure:hover figcaption {letter-spacing:.4em;padding-bottom:1.4rem}
+
+/* ---------- Formulário com foco elétrico ---------- */
+.vz-on .field-input {transition:border-color .3s ease,background-color .3s ease,box-shadow .4s var(--vz-curva)}
+.vz-on .field-input:focus {box-shadow:0 0 0 3px color-mix(in srgb,var(--primary-color) 22%,transparent),0 10px 30px -12px var(--vz-brilho)}
+
+/* ---------- Cursor personalizado (só computador) ---------- */
+.vz-cursor {position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.vz-cursor.is-ativo {opacity:1}
+.vz-cursor__anel,.vz-cursor__ponto {position:absolute;top:0;left:0;border-radius:50%}
+.vz-cursor__anel {width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--primary-color);transform:translate3d(var(--ax),var(--ay),0);transition:width .35s var(--vz-curva),height .35s var(--vz-curva),margin .35s var(--vz-curva),background-color .3s ease,border-color .3s ease}
+.vz-cursor__ponto {width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--primary-color);transform:translate3d(var(--x),var(--y),0)}
+.vz-cursor.is-sobre .vz-cursor__anel {width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--primary-color) 14%,transparent);border-color:color-mix(in srgb,var(--primary-color) 70%,transparent)}
+.vz-cursor.is-clique .vz-cursor__anel {width:26px;height:26px;margin:-13px 0 0 -13px}
+
+/* ---------- Celular: efeitos mais leves ---------- */
+@media (max-width:767px) {
+  .vz-on .marquee {transform:rotate(calc(var(--vz-faixa-inclinacao) * .7)) scale(1.06)}
+  .vz-on [data-efeito~="lista"] > * {translate:24px 0}
+}
+
+/* ---------- Segurança: quem pede menos movimento vê tudo parado ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vz-intro,.vz-raio,.vz-cursor,.vz-progresso {display:none!important}
+}
