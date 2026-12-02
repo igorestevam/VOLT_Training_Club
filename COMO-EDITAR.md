@@ -39,7 +39,7 @@ Para deixar a faixa vermelha reta, troque `--vz-faixa-inclinacao: -1.6deg;` por 
 Abra `assets/volt-energia.js`. No topo há a lista `VOLT_EFEITOS`:
 
 ```js
-abertura: true,            // Tela de abertura com o raio da VOLT
+abertura: false,           // Tela de abertura com o raio da VOLT (true = liga)
 cursorPersonalizado: true, // Anel vermelho que segue o mouse
 velocidade: 1              // 0.7 = mais calmo · 1.3 = mais rápido
 ```
@@ -53,7 +53,7 @@ Qualquer elemento do `index.html` pode receber um efeito com `data-efeito="..."`
 | Efeito | O que faz | Onde já está |
 |---|---|---|
 | `texto` | Título entra palavra por palavra | Títulos grandes |
-| `revelar-imagem` | Foto abre como cortina | Fotos das modalidades e galeria |
+| `revelar-imagem` | Foto abre como cortina | Desligado (opcional) |
 | `tilt` | Cartão inclina em 3D com o mouse | Cartões das modalidades |
 | `borda-animada` | Borda vermelha girando | Plano Trimestral |
 | `lista` | Itens entram um após o outro | Lista 01–04 da Experiência |

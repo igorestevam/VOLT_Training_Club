@@ -8,7 +8,7 @@
    Não precisa mexer em mais nada deste arquivo.
    ===================================================================== */
 const VOLT_EFEITOS = {
-  abertura: true,            // Tela de abertura com o raio da VOLT (aparece 1x por visita)
+  abertura: false,           // Tela de abertura com o raio da VOLT (aparece 1x por visita)
   barraDeProgresso: true,    // Linha vermelha no topo que enche conforme a rolagem
   raioNoTopo: true,          // Faixa de luz que corta a foto principal de tempos em tempos
   parallaxNoTopo: true,      // Foto principal se move mais devagar que a página (profundidade)
