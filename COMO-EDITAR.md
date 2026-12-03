@@ -40,7 +40,7 @@ Abra `assets/volt-energia.js`. No topo há a lista `VOLT_EFEITOS`:
 
 ```js
 abertura: false,           // Tela de abertura com o raio da VOLT (true = liga)
-cursorPersonalizado: true, // Anel vermelho que segue o mouse
+cursorPersonalizado: false,// Anel vermelho que segue o mouse (true = liga)
 velocidade: 1              // 0.7 = mais calmo · 1.3 = mais rápido
 ```
 

@@ -14,7 +14,7 @@ const VOLT_EFEITOS = {
   parallaxNoTopo: true,      // Foto principal se move mais devagar que a página (profundidade)
   faixaReageARolagem: true,  // Faixa vermelha acelera e muda de sentido ao rolar a página
   menuSomeAoDescer: true,    // Menu do topo se esconde ao descer e volta ao subir
-  cursorPersonalizado: true, // Anel vermelho que segue o mouse (só em computador)
+  cursorPersonalizado: false,// Anel vermelho que segue o mouse (só em computador)
   botoesMagneticos: true,    // Botões "puxam" levemente na direção do mouse
   faiscaNasSecoes: true,     // Faísca vermelha que corre no topo de cada seção ao aparecer
   velocidade: 1              // 1 = normal · 0.7 = mais calmo · 1.3 = mais rápido
